@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midterm Portfolio — Stephanie M. Dayrit</title>
+  <style>
+    :root {
+      --green: #2ea44f;
+      --bg: #0f1720;
+      --card: #071a12;
+      --text: #e6eef0;
+      --muted: #9aa5b1;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--green);
+      color: #04200b;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    header h1 {
+      margin: 0.2em 0;
+    }
+    .intro {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+    }
+    section {
+      max-width: 800px;
+      margin: 1.5rem auto;
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+    }
+    h2 {
+      color: var(--green);
+    }
+    pre {
+      background: #02140c;
+      color: #cfeee0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    img.screenshot {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9em;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Midterm Portfolio</h1>
+    <h2>Stephanie M. Dayrit</h2>
+    <p>Section: ACT - C205 | Subject: 7OOP</p>
+  </header>
+
+  <div class="intro">
+    <h2>Introduction</h2>
+    <p>Hi, I'm <strong>Stephanie M. Dayrit</strong>, a student from <strong>ACT-C205</strong>. This portfolio showcases my Midterm Lab Tasks and Practice Programs for the subject <strong>7OOP</strong>. Each section includes the problem statement, source code, and a screenshot of sample output.</p>
+  </div>
+
+  <section id="task1">
+    <h2>Midterm Lab Task 1 — ACT C205</h2>
+    <h3>Problem Statement / Requirements</h3>
+    <p>Write a Python program based on the given lab task specifications. Follow object-oriented programming principles and display correct computation results as required in the task.</p>
+
+    <h3>Source Code</h3>
+    <pre><code>print("Hello from Lab Task 1")</code></pre>
+
+    <h3>Screenshot / Sample Output</h3>
+    <img src="screenshots/task1.png" alt="Lab Task 1 Output" class="screenshot">
+  </section>
+
+  <section id="task2">
+    <h2>Midterm Task 3 — Food Menu Program</h2>
+    <h3>Problem Statement / Requirements</h3>
+    <p>Create a menu-driven ordering program that accepts item selections, computes totals, applies a senior discount (20% for customers age 60 and above), and displays the final bill.</p>
+
+    <h3>Source Code</h3>
+    <pre><code>menu = {
+    "Burger": 35.00,
+    "Tacos": 50.00,
+    "Fries": 20.00,
+    "Ice Coffee": 25.00
+}
+
+cart = []
+total = 0
+print("------- M E N U ----------")
+for key, value in menu.items():
+    print(f"{key:15}:P{value:.2f}")
+print("--------------------------")
+
+while True:
+    food = input("Select an item from the menu (q to quit):")
+    if food.lower() == 'q':
+        break
+    elif food not in menu:
+        print("Item is not in the Cart")
+    else:
+        cart.append(food)
+
+name = input("Enter Customer Name:")
+age = int(input("Enter Customer Age:"))
+
+print("Your orders are")
+for food in cart:
+    total = total + menu.get(food)
+    print(food, end=" ")
+
+if age >= 60:
+    discount = total * 0.20
+    total -= discount
+    print(f"\nSenior discount applied (20%): -P{discount:0.2f}")
+
+print()
+print(f"Total Purchased:P{total:0.2f}")</code></pre>
+
+    <h3>Screenshot / Sample Output</h3>
+    <img src="screenshots/task2.png" alt="Midterm Task 3 Output" class="screenshot">
+  </section>
+
+  <section id="task3">
+    <h2>Practice Task (Paired) — Product Rating</h2>
+    <h3>Problem Statement / Requirements</h3>
+    <p>Accept product name, category and three numeric ratings (quality, price, service), calculate the average rating and print a summary.</p>
+
+    <h3>Source Code</h3>
+    <pre><code>product_name = str(input("Enter Product Name:"))
+category = str(input("Enter Category:"))
+quality = float(input("Enter Quality Rating:"))
+price = float(input("Enter Price Rating:"))
+service = float(input("Enter Service Rating:"))
+
+def calculate_average_rating(quality, price, service):
+    total = quality + price + service
+    avg = total / 3
+    return avg
+
+def analyze_product():
+    print("Product Name: %s " % product_name)
+    print("Category: %s" % category)
+    print("Quality Rating: %.2f" % quality)
+    print("Price Rating: %.2f " % price)
+    print("Service Rating: %.2f" % service)
+    print("Overall Average Rating: %.2f" % calculate_average_rating(quality, price, service))
+
+analyze_product()</code></pre>
+
+    <h3>Screenshot / Sample Output</h3>
+    <img src="screenshots/task3.png" alt="Practice Task Output" class="screenshot">
+  </section>
+
+  <footer>
+    <p>© 2025 Stephanie M. Dayrit | ACT - C205 | 7OOP</p>
+  </footer>
+</body>
+</html>
